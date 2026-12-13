@@ -60,7 +60,7 @@ github.com/rs/zerolog/hlog/internal/mutil
 github.com/rs/zerolog/internal/cbor
 github.com/rs/zerolog/internal/json
 github.com/rs/zerolog/log
-# github.com/tidwall/gjson v1.21.2
+# github.com/tidwall/gjson v1.21.3
 ## explicit; go 1.23
 github.com/tidwall/gjson
 # github.com/tidwall/match v1.2.0
@@ -72,7 +72,7 @@ github.com/tidwall/pretty
 # github.com/tidwall/sjson v1.2.12
 ## explicit; go 1.23
 github.com/tidwall/sjson
-# golang.org/x/sys v0.50.0
+# golang.org/x/sys v0.51.0
 ## explicit; go 1.26.0
 golang.org/x/sys/unix
 golang.org/x/sys/windows
