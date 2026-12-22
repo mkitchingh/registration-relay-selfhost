@@ -11,7 +11,7 @@ RUN CGO_ENABLED=0 go build -mod=vendor -trimpath \
     -ldflags "-s -w -X main.Commit=c00b355110b2f8de9a8246feff8c7c3914ecd88c" \
     -o /registration_relay ./cmd/registration_relay
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk upgrade --no-cache && apk add --no-cache ca-certificates \
  && adduser -D -H -u 10001 relay
 COPY --from=build /registration_relay /usr/local/bin/registration_relay

@@ -11,7 +11,7 @@ RUN go install github.com/mitranim/gow@latest
 ENTRYPOINT ["gow", "run", "./cmd/registration_relay"]
 
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk upgrade --no-cache && apk add --no-cache ca-certificates
 COPY --from=builder /build/registration_relay /
 ENTRYPOINT ["/registration_relay"]
