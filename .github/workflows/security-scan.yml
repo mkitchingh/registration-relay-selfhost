@@ -1,0 +1,43 @@
+name: Security scan
+
+# Scans the published relay image for known HIGH and CRITICAL vulnerabilities
+# that already have a fix. Runs weekly, two hours after the weekly rebuild,
+# so it checks the image Watchtower is deploying.
+#
+# Results appear in the repo's Security tab. A finding also fails this
+# workflow, which sends the usual GitHub failure email.
+on:
+  schedule:
+    - cron: '23 11 * * 0'  # Sundays 11:23 UTC (5:23 a.m. Central)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scan for the Security tab
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ghcr.io/${{ github.repository }}:latest
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          format: sarif
+          output: trivy-results.sarif
+
+      - name: Upload results
+        uses: github/codeql-action/upload-sarif@v4.39.7
+        with:
+          sarif_file: trivy-results.sarif
+
+      - name: Fail if anything was found
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ghcr.io/${{ github.repository }}:latest
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          format: table
+          exit-code: '1'

@@ -1,0 +1,40 @@
+# Opens a PR when something this repo depends on has a new version.
+# Every PR gets a test build of the image (publish-image.yml), so a PR that
+# would break the relay shows a failed check instead of being merged.
+version: 2
+updates:
+  # Go modules. The vendor/ folder is updated along with go.mod and go.sum.
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Chicago
+    groups:
+      go-dependencies:
+        patterns: ["*"]
+
+  # Base images in both Dockerfiles (golang and alpine).
+  - package-ecosystem: docker
+    directories: ["/", "/deploy"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Chicago
+    groups:
+      base-images:
+        patterns: ["*"]
+
+  # Actions used by the workflows, kept at exact versions.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Chicago
+    groups:
+      actions:
+        patterns: ["*"]
