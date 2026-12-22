@@ -12,7 +12,7 @@ RUN CGO_ENABLED=0 go build -mod=vendor -trimpath \
     -o /registration_relay ./cmd/registration_relay
 
 FROM alpine:3.24
-RUN apk add --no-cache ca-certificates \
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates \
  && adduser -D -H -u 10001 relay
 COPY --from=build /registration_relay /usr/local/bin/registration_relay
 USER relay
